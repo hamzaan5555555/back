@@ -1,0 +1,42 @@
+server:
+  port: 8886
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    # ✅ Batch JPA
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+        order_inserts: true
+        order_updates: true
+
+# DataSource HIGCO
+higco:
+  datasource:
+    jdbc-url: jdbc:postgresql://localhost:5432/higco
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      pool-name: HigcoPool
+
+# DataSource PG (hcd_pg)
+moderation:
+  datasource:
+    jdbc-url: jdbc:postgresql://localhost:5432/hcd_pg
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      pool-name: ModerationPool
+logging:
+  file:
+    name: logs/qc-performance-trace.log
+  level:
+    com.exia.hcd.cq.service: INFO

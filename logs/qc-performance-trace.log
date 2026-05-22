@@ -1,0 +1,286 @@
+2026-05-22T10:17:06.436+01:00  WARN 2472 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17h48m49s925ms459µs300ns).
+2026-05-22T10:17:06.478+01:00  WARN 2472 --- [HikariPool-2 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Thread starvation or clock leap detected (housekeeper delta=17h48m49s925ms638µs800ns).
+2026-05-22T10:17:06.610+01:00  INFO 2472 --- [http-nio-8886-exec-1] c.e.h.m.service.ModerationService        : 💾 Saving 1 receipts en batch
+2026-05-22T10:17:07.391+01:00  INFO 2472 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 💾 1 receipts QC sauvegardés
+2026-05-22T10:17:07.483+01:00  INFO 2472 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T10:17:07.487+01:00  INFO 2472 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T10:17:07.488+01:00  INFO 2472 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-22T10:17:07.537+01:00  INFO 2472 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-22T10:17:07.538+01:00  INFO 2472 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-05-22T10:17:07.544+01:00  INFO 2472 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-05-22T10:28:32.253+01:00  INFO 4156 --- [main] c.exia.hcd.MigrationServiceApplication   : Starting MigrationServiceApplication using Java 21.0.10 with PID 4156 (C:\Users\pc\Desktop\Stage\migration-service\target\classes started by pc in C:\Users\pc\Desktop\Stage\migration-service)
+2026-05-22T10:28:32.254+01:00  INFO 4156 --- [main] c.exia.hcd.MigrationServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-05-22T10:28:32.724+01:00  INFO 4156 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T10:28:32.760+01:00  INFO 4156 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 30 ms. Found 3 JPA repository interfaces.
+2026-05-22T10:28:32.761+01:00  INFO 4156 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T10:28:32.767+01:00  INFO 4156 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 1 JPA repository interface.
+2026-05-22T10:28:33.580+01:00  INFO 4156 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8886 (http)
+2026-05-22T10:28:33.592+01:00  INFO 4156 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-22T10:28:33.592+01:00  INFO 4156 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-05-22T10:28:33.638+01:00  INFO 4156 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-22T10:28:33.639+01:00  INFO 4156 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1348 ms
+2026-05-22T10:28:33.882+01:00  INFO 4156 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: higco]
+2026-05-22T10:28:33.928+01:00  INFO 4156 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-05-22T10:28:33.960+01:00  INFO 4156 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T10:28:34.289+01:00  INFO 4156 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T10:28:34.314+01:00  INFO 4156 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-22T10:28:34.456+01:00  INFO 4156 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@b81938d
+2026-05-22T10:28:34.458+01:00  INFO 4156 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-22T10:28:34.502+01:00  WARN 4156 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T10:28:35.394+01:00  INFO 4156 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T10:28:35.398+01:00  INFO 4156 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T10:28:35.410+01:00  INFO 4156 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: moderation]
+2026-05-22T10:28:35.413+01:00  INFO 4156 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T10:28:35.435+01:00  INFO 4156 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T10:28:35.436+01:00  INFO 4156 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-05-22T10:28:35.480+01:00  INFO 4156 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@48b1b469
+2026-05-22T10:28:35.481+01:00  INFO 4156 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-05-22T10:28:35.495+01:00  WARN 4156 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T10:28:35.552+01:00  INFO 4156 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T10:28:35.552+01:00  INFO 4156 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T10:28:35.880+01:00  INFO 4156 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-22T10:28:36.470+01:00  WARN 4156 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-22T10:28:36.900+01:00  INFO 4156 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-22T10:28:36.977+01:00  INFO 4156 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8886 (http) with context path '/'
+2026-05-22T10:28:36.986+01:00  INFO 4156 --- [main] c.exia.hcd.MigrationServiceApplication   : Started MigrationServiceApplication in 5.119 seconds (process running for 5.473)
+2026-05-22T10:28:54.548+01:00  INFO 4156 --- [http-nio-8886-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-22T10:28:54.549+01:00  INFO 4156 --- [http-nio-8886-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-22T10:28:54.552+01:00  INFO 4156 --- [http-nio-8886-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-05-22T10:28:54.666+01:00  INFO 4156 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2025-12-03
+2026-05-22T10:29:03.485+01:00  INFO 4156 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 4, Moyens: 0, Grands: 0
+2026-05-22T10:29:03.486+01:00  INFO 4156 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 🎯 Taille échantillon 1%: 1 sur 4
+2026-05-22T10:29:03.487+01:00  INFO 4156 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 📊 Répartition — Petits: 1, Moyens: 0, Grands: 0
+2026-05-22T10:29:03.559+01:00  INFO 4156 --- [http-nio-8886-exec-1] c.e.h.m.service.ModerationService        : 💾 Saving 1 receipts en batch
+2026-05-22T10:29:03.887+01:00  INFO 4156 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 💾 1 receipts QC sauvegardés
+2026-05-22T10:29:19.159+01:00  INFO 4156 --- [http-nio-8886-exec-2] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2025-12-03
+2026-05-22T10:29:25.796+01:00  INFO 4156 --- [http-nio-8886-exec-2] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 4, Moyens: 0, Grands: 0
+2026-05-22T10:29:25.797+01:00  INFO 4156 --- [http-nio-8886-exec-2] c.exia.hcd.cq.service.CqMappingService   : 🎯 Taille échantillon 1%: 1 sur 4
+2026-05-22T10:29:25.797+01:00  INFO 4156 --- [http-nio-8886-exec-2] c.exia.hcd.cq.service.CqMappingService   : 📊 Répartition — Petits: 1, Moyens: 0, Grands: 0
+2026-05-22T10:29:25.813+01:00  INFO 4156 --- [http-nio-8886-exec-2] c.e.h.m.service.ModerationService        : 💾 Saving 1 receipts en batch
+2026-05-22T10:29:25.818+01:00  INFO 4156 --- [http-nio-8886-exec-2] c.exia.hcd.cq.service.CqMappingService   : 💾 1 receipts QC sauvegardés
+2026-05-22T10:29:47.395+01:00  INFO 4156 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2025-12-03
+2026-05-22T10:29:54.903+01:00  INFO 4156 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 4, Moyens: 0, Grands: 0
+2026-05-22T10:29:54.903+01:00  INFO 4156 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 🎯 Taille échantillon 1%: 1 sur 4
+2026-05-22T10:29:54.903+01:00  INFO 4156 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 📊 Répartition — Petits: 1, Moyens: 0, Grands: 0
+2026-05-22T10:29:54.912+01:00  INFO 4156 --- [http-nio-8886-exec-3] c.e.h.m.service.ModerationService        : 💾 Saving 1 receipts en batch
+2026-05-22T10:29:54.918+01:00  INFO 4156 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 💾 1 receipts QC sauvegardés
+2026-05-22T10:31:46.408+01:00  INFO 4156 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T10:31:46.408+01:00  INFO 4156 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T10:31:46.408+01:00  INFO 4156 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-22T10:31:46.414+01:00  INFO 4156 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-22T10:31:46.415+01:00  INFO 4156 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-05-22T10:31:46.421+01:00  INFO 4156 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-05-22T11:10:52.872+01:00  INFO 30948 --- [main] c.exia.hcd.MigrationServiceApplication   : Starting MigrationServiceApplication using Java 21.0.10 with PID 30948 (C:\Users\pc\Desktop\Stage\migration-service\target\classes started by pc in C:\Users\pc\Desktop\Stage\migration-service)
+2026-05-22T11:10:52.874+01:00  INFO 30948 --- [main] c.exia.hcd.MigrationServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-05-22T11:10:53.377+01:00  INFO 30948 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T11:10:53.421+01:00  INFO 30948 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 3 JPA repository interfaces.
+2026-05-22T11:10:53.422+01:00  INFO 30948 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T11:10:53.427+01:00  INFO 30948 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 1 JPA repository interface.
+2026-05-22T11:10:54.285+01:00  INFO 30948 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8886 (http)
+2026-05-22T11:10:54.300+01:00  INFO 30948 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-22T11:10:54.300+01:00  INFO 30948 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-05-22T11:10:54.344+01:00  INFO 30948 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-22T11:10:54.344+01:00  INFO 30948 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1427 ms
+2026-05-22T11:10:54.585+01:00  INFO 30948 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: higco]
+2026-05-22T11:10:54.636+01:00  INFO 30948 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-05-22T11:10:54.665+01:00  INFO 30948 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T11:10:54.965+01:00  INFO 30948 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T11:10:54.989+01:00  INFO 30948 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-22T11:10:55.152+01:00  INFO 30948 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@23d978b
+2026-05-22T11:10:55.153+01:00  INFO 30948 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-22T11:10:55.203+01:00  WARN 30948 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T11:10:56.021+01:00  INFO 30948 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T11:10:56.023+01:00  INFO 30948 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T11:10:56.033+01:00  INFO 30948 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: moderation]
+2026-05-22T11:10:56.036+01:00  INFO 30948 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T11:10:56.057+01:00  INFO 30948 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T11:10:56.058+01:00  INFO 30948 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-05-22T11:10:56.100+01:00  INFO 30948 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@77e64a46
+2026-05-22T11:10:56.100+01:00  INFO 30948 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-05-22T11:10:56.107+01:00  WARN 30948 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T11:10:56.143+01:00  INFO 30948 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T11:10:56.143+01:00  INFO 30948 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T11:10:56.421+01:00  INFO 30948 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-22T11:10:56.979+01:00  WARN 30948 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-22T11:10:57.411+01:00  INFO 30948 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-22T11:10:57.468+01:00  INFO 30948 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8886 (http) with context path '/'
+2026-05-22T11:10:57.475+01:00  INFO 30948 --- [main] c.exia.hcd.MigrationServiceApplication   : Started MigrationServiceApplication in 5.012 seconds (process running for 5.379)
+2026-05-22T11:11:12.603+01:00  INFO 30948 --- [http-nio-8886-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-22T11:11:12.605+01:00  INFO 30948 --- [http-nio-8886-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-22T11:11:12.606+01:00  INFO 30948 --- [http-nio-8886-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-05-22T11:11:12.698+01:00  INFO 30948 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2025-12-03
+2026-05-22T11:11:15.183+01:00  INFO 30948 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 4, Moyens: 0, Grands: 0
+2026-05-22T11:11:15.183+01:00  INFO 30948 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 🎯 Taille échantillon 1%: 1 sur 4
+2026-05-22T11:11:15.184+01:00  INFO 30948 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 📊 Répartition — Petits: 1, Moyens: 0, Grands: 0
+2026-05-22T11:11:15.231+01:00  INFO 30948 --- [http-nio-8886-exec-1] c.e.h.m.service.ModerationService        : 💾 Saving 1 receipts en batch
+2026-05-22T11:11:15.480+01:00  INFO 30948 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 💾 1 receipts QC sauvegardés
+2026-05-22T11:11:24.837+01:00  INFO 30948 --- [http-nio-8886-exec-10] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2025-12-03
+2026-05-22T11:11:25.885+01:00  INFO 30948 --- [http-nio-8886-exec-10] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 4, Moyens: 0, Grands: 0
+2026-05-22T11:11:25.886+01:00  INFO 30948 --- [http-nio-8886-exec-10] c.exia.hcd.cq.service.CqMappingService   : 🎯 Taille échantillon 1%: 1 sur 4
+2026-05-22T11:11:25.886+01:00  INFO 30948 --- [http-nio-8886-exec-10] c.exia.hcd.cq.service.CqMappingService   : 📊 Répartition — Petits: 1, Moyens: 0, Grands: 0
+2026-05-22T11:11:25.891+01:00  INFO 30948 --- [http-nio-8886-exec-10] c.e.h.m.service.ModerationService        : 💾 Saving 1 receipts en batch
+2026-05-22T11:11:25.894+01:00  INFO 30948 --- [http-nio-8886-exec-10] c.exia.hcd.cq.service.CqMappingService   : 💾 1 receipts QC sauvegardés
+2026-05-22T11:11:28.840+01:00  INFO 30948 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2025-12-03
+2026-05-22T11:11:29.796+01:00  INFO 30948 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 4, Moyens: 0, Grands: 0
+2026-05-22T11:11:29.796+01:00  INFO 30948 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 🎯 Taille échantillon 1%: 1 sur 4
+2026-05-22T11:11:29.796+01:00  INFO 30948 --- [http-nio-8886-exec-3] c.exia.hcd.cq.service.CqMappingService   : 📊 Répartition — Petits: 1, Moyens: 0, Grands: 0
+2026-05-22T11:13:10.877+01:00  INFO 30948 --- [http-nio-8886-exec-7] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2025-12-03
+2026-05-22T11:13:11.858+01:00  INFO 30948 --- [http-nio-8886-exec-7] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 4, Moyens: 0, Grands: 0
+2026-05-22T11:13:11.859+01:00  INFO 30948 --- [http-nio-8886-exec-7] c.exia.hcd.cq.service.CqMappingService   : 🎯 Taille échantillon 1%: 1 sur 4
+2026-05-22T11:13:11.859+01:00  INFO 30948 --- [http-nio-8886-exec-7] c.exia.hcd.cq.service.CqMappingService   : 📊 Répartition — Petits: 1, Moyens: 0, Grands: 0
+2026-05-22T11:13:11.872+01:00  INFO 30948 --- [http-nio-8886-exec-7] c.e.h.m.service.ModerationService        : 💾 Saving 1 receipts en batch
+2026-05-22T11:13:11.877+01:00  INFO 30948 --- [http-nio-8886-exec-7] c.exia.hcd.cq.service.CqMappingService   : 💾 1 receipts QC sauvegardés
+2026-05-22T11:22:18.773+01:00  INFO 30948 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T11:22:18.774+01:00  INFO 30948 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T11:22:18.774+01:00  INFO 30948 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-22T11:22:18.779+01:00  INFO 30948 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-22T11:22:18.779+01:00  INFO 30948 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-05-22T11:22:18.785+01:00  INFO 30948 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-05-22T11:25:24.054+01:00  INFO 31088 --- [main] c.exia.hcd.MigrationServiceApplication   : Starting MigrationServiceApplication using Java 21.0.10 with PID 31088 (C:\Users\pc\Desktop\Stage\migration-service\target\classes started by pc in C:\Users\pc\Desktop\Stage\migration-service)
+2026-05-22T11:25:24.056+01:00  INFO 31088 --- [main] c.exia.hcd.MigrationServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-05-22T11:25:24.492+01:00  INFO 31088 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T11:25:24.527+01:00  INFO 31088 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 30 ms. Found 3 JPA repository interfaces.
+2026-05-22T11:25:24.528+01:00  INFO 31088 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T11:25:24.533+01:00  INFO 31088 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 1 JPA repository interface.
+2026-05-22T11:25:25.256+01:00  INFO 31088 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8886 (http)
+2026-05-22T11:25:25.269+01:00  INFO 31088 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-22T11:25:25.270+01:00  INFO 31088 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-05-22T11:25:25.318+01:00  INFO 31088 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-22T11:25:25.319+01:00  INFO 31088 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1223 ms
+2026-05-22T11:25:25.562+01:00  INFO 31088 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: higco]
+2026-05-22T11:25:25.618+01:00  INFO 31088 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-05-22T11:25:25.648+01:00  INFO 31088 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T11:25:25.952+01:00  INFO 31088 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T11:25:25.976+01:00  INFO 31088 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-22T11:25:26.115+01:00  INFO 31088 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@764db16c
+2026-05-22T11:25:26.116+01:00  INFO 31088 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-22T11:25:26.157+01:00  WARN 31088 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T11:25:27.046+01:00  INFO 31088 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T11:25:27.048+01:00  INFO 31088 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T11:25:27.057+01:00  INFO 31088 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: moderation]
+2026-05-22T11:25:27.059+01:00  INFO 31088 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T11:25:27.083+01:00  INFO 31088 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T11:25:27.084+01:00  INFO 31088 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-05-22T11:25:27.131+01:00  INFO 31088 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@53b579d2
+2026-05-22T11:25:27.132+01:00  INFO 31088 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-05-22T11:25:27.151+01:00  WARN 31088 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T11:25:27.193+01:00  INFO 31088 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T11:25:27.193+01:00  INFO 31088 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T11:25:27.465+01:00  INFO 31088 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-22T11:25:28.000+01:00  WARN 31088 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-22T11:25:28.409+01:00  INFO 31088 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-22T11:25:28.459+01:00  INFO 31088 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8886 (http) with context path '/'
+2026-05-22T11:25:28.467+01:00  INFO 31088 --- [main] c.exia.hcd.MigrationServiceApplication   : Started MigrationServiceApplication in 4.761 seconds (process running for 5.067)
+2026-05-22T11:25:40.479+01:00  INFO 31088 --- [http-nio-8886-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-22T11:25:40.479+01:00  INFO 31088 --- [http-nio-8886-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-22T11:25:40.481+01:00  INFO 31088 --- [http-nio-8886-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-05-22T11:25:40.530+01:00  INFO 31088 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2025-12-03
+2026-05-22T11:25:41.737+01:00  INFO 31088 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 4, Moyens: 0, Grands: 0
+2026-05-22T11:25:41.737+01:00  INFO 31088 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 🎯 Taille échantillon 1%: 1 sur 4
+2026-05-22T11:25:41.737+01:00  INFO 31088 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 📊 Répartition — Petits: 1, Moyens: 0, Grands: 0
+2026-05-22T11:25:41.780+01:00  INFO 31088 --- [http-nio-8886-exec-1] c.e.h.m.service.ModerationService        : 💾 Saving 1 receipts en batch
+2026-05-22T11:25:42.023+01:00  INFO 31088 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 💾 1 receipts QC sauvegardés
+2026-05-22T12:12:42.479+01:00  INFO 31088 --- [http-nio-8886-exec-7] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2000-12-03
+2026-05-22T12:12:44.587+01:00  INFO 31088 --- [http-nio-8886-exec-7] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 0, Moyens: 0, Grands: 0
+2026-05-22T12:13:05.245+01:00  INFO 31088 --- [http-nio-8886-exec-8] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2026-12-03
+2026-05-22T12:13:06.157+01:00  INFO 31088 --- [http-nio-8886-exec-8] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 0, Moyens: 0, Grands: 0
+2026-05-22T12:13:55.878+01:00  INFO 31088 --- [http-nio-8886-exec-6] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2026-12-03
+2026-05-22T12:13:56.805+01:00  INFO 31088 --- [http-nio-8886-exec-6] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 0, Moyens: 0, Grands: 0
+2026-05-22T12:32:17.751+01:00  INFO 31088 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T12:32:17.754+01:00  INFO 31088 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T12:32:17.755+01:00  INFO 31088 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-22T12:32:17.764+01:00  INFO 31088 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-22T12:32:17.766+01:00  INFO 31088 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-05-22T12:32:17.772+01:00  INFO 31088 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-05-22T12:32:22.158+01:00  INFO 32132 --- [main] c.exia.hcd.MigrationServiceApplication   : Starting MigrationServiceApplication using Java 21.0.10 with PID 32132 (C:\Users\pc\Desktop\Stage\migration-service\target\classes started by pc in C:\Users\pc\Desktop\Stage\migration-service)
+2026-05-22T12:32:22.160+01:00  INFO 32132 --- [main] c.exia.hcd.MigrationServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-05-22T12:32:22.652+01:00  INFO 32132 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T12:32:22.694+01:00  INFO 32132 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 35 ms. Found 3 JPA repository interfaces.
+2026-05-22T12:32:22.695+01:00  INFO 32132 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T12:32:22.700+01:00  INFO 32132 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 1 JPA repository interface.
+2026-05-22T12:32:23.566+01:00  INFO 32132 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8886 (http)
+2026-05-22T12:32:23.578+01:00  INFO 32132 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-22T12:32:23.578+01:00  INFO 32132 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-05-22T12:32:23.628+01:00  INFO 32132 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-22T12:32:23.628+01:00  INFO 32132 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1423 ms
+2026-05-22T12:32:23.851+01:00  INFO 32132 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: higco]
+2026-05-22T12:32:23.903+01:00  INFO 32132 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-05-22T12:32:23.931+01:00  INFO 32132 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T12:32:24.212+01:00  INFO 32132 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T12:32:24.236+01:00  INFO 32132 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-22T12:32:24.488+01:00  INFO 32132 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@614cbec4
+2026-05-22T12:32:24.491+01:00  INFO 32132 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-22T12:32:24.569+01:00  WARN 32132 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T12:32:26.251+01:00  INFO 32132 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T12:32:26.257+01:00  INFO 32132 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T12:32:26.280+01:00  INFO 32132 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: moderation]
+2026-05-22T12:32:26.284+01:00  INFO 32132 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T12:32:26.318+01:00  INFO 32132 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T12:32:26.319+01:00  INFO 32132 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-05-22T12:32:26.386+01:00  INFO 32132 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@627ad446
+2026-05-22T12:32:26.386+01:00  INFO 32132 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-05-22T12:32:26.401+01:00  WARN 32132 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T12:32:26.453+01:00  INFO 32132 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T12:32:26.453+01:00  INFO 32132 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T12:32:27.041+01:00  INFO 32132 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-22T12:32:28.079+01:00  WARN 32132 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-22T12:32:28.985+01:00  INFO 32132 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-22T12:32:29.098+01:00  INFO 32132 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8886 (http) with context path '/'
+2026-05-22T12:32:29.113+01:00  INFO 32132 --- [main] c.exia.hcd.MigrationServiceApplication   : Started MigrationServiceApplication in 7.365 seconds (process running for 7.782)
+2026-05-22T12:33:03.099+01:00  INFO 32132 --- [http-nio-8886-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-22T12:33:03.100+01:00  INFO 32132 --- [http-nio-8886-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-22T12:33:03.103+01:00  INFO 32132 --- [http-nio-8886-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-05-22T12:33:03.176+01:00  INFO 32132 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 🎯 Sélection échantillon QC pour le jour: 2026-12-04
+2026-05-22T12:33:05.243+01:00  INFO 32132 --- [http-nio-8886-exec-1] c.exia.hcd.cq.service.CqMappingService   : 📋 Stratification — Petits: 0, Moyens: 0, Grands: 0
+2026-05-22T12:40:23.994+01:00  INFO 32132 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T12:40:23.995+01:00  INFO 32132 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T12:40:23.996+01:00  INFO 32132 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-22T12:40:24.006+01:00  INFO 32132 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-22T12:40:24.006+01:00  INFO 32132 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-05-22T12:40:24.019+01:00  INFO 32132 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-05-22T12:40:27.199+01:00  INFO 30544 --- [main] c.exia.hcd.MigrationServiceApplication   : Starting MigrationServiceApplication using Java 21.0.10 with PID 30544 (C:\Users\pc\Desktop\Stage\migration-service\target\classes started by pc in C:\Users\pc\Desktop\Stage\migration-service)
+2026-05-22T12:40:27.202+01:00  INFO 30544 --- [main] c.exia.hcd.MigrationServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-05-22T12:40:27.676+01:00  INFO 30544 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T12:40:27.714+01:00  INFO 30544 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 30 ms. Found 3 JPA repository interfaces.
+2026-05-22T12:40:27.715+01:00  INFO 30544 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-22T12:40:27.718+01:00  INFO 30544 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 1 JPA repository interface.
+2026-05-22T12:40:28.474+01:00  INFO 30544 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8886 (http)
+2026-05-22T12:40:28.487+01:00  INFO 30544 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-22T12:40:28.487+01:00  INFO 30544 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-05-22T12:40:28.534+01:00  INFO 30544 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-22T12:40:28.535+01:00  INFO 30544 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1292 ms
+2026-05-22T12:40:28.764+01:00  INFO 30544 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: higco]
+2026-05-22T12:40:28.817+01:00  INFO 30544 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-05-22T12:40:28.843+01:00  INFO 30544 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T12:40:29.142+01:00  INFO 30544 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T12:40:29.164+01:00  INFO 30544 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-22T12:40:29.302+01:00  INFO 30544 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@70421a08
+2026-05-22T12:40:29.303+01:00  INFO 30544 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-22T12:40:29.336+01:00  WARN 30544 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T12:40:30.196+01:00  INFO 30544 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T12:40:30.199+01:00  INFO 30544 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T12:40:30.206+01:00  INFO 30544 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: moderation]
+2026-05-22T12:40:30.208+01:00  INFO 30544 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-22T12:40:30.228+01:00  INFO 30544 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-22T12:40:30.229+01:00  INFO 30544 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-05-22T12:40:30.270+01:00  INFO 30544 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@64821706
+2026-05-22T12:40:30.271+01:00  INFO 30544 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-05-22T12:40:30.278+01:00  WARN 30544 --- [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-22T12:40:30.328+01:00  INFO 30544 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-22T12:40:30.328+01:00  INFO 30544 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T12:40:30.582+01:00  INFO 30544 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-22T12:40:31.178+01:00  WARN 30544 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-22T12:40:31.982+01:00  INFO 30544 --- [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-05-22T12:40:32.098+01:00  INFO 30544 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8886 (http) with context path '/'
+2026-05-22T12:40:32.124+01:00  INFO 30544 --- [main] c.exia.hcd.MigrationServiceApplication   : Started MigrationServiceApplication in 5.299 seconds (process running for 5.614)
+2026-05-22T12:40:55.113+01:00  INFO 30544 --- [http-nio-8886-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-22T12:40:55.114+01:00  INFO 30544 --- [http-nio-8886-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-22T12:40:55.115+01:00  INFO 30544 --- [http-nio-8886-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-05-22T14:26:21.002+01:00  WARN 30544 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h17m21s152ms185µs).
+2026-05-22T14:26:22.005+01:00  WARN 30544 --- [HikariPool-2 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Thread starvation or clock leap detected (housekeeper delta=1h17m21s151ms36µs600ns).
+2026-05-22T14:44:00.180+01:00  INFO 30544 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'moderation'
+2026-05-22T14:44:00.186+01:00  INFO 30544 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'higco'
+2026-05-22T14:44:00.187+01:00  INFO 30544 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-22T14:44:00.199+01:00  INFO 30544 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-22T14:44:00.199+01:00  INFO 30544 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-05-22T14:44:00.205+01:00  INFO 30544 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
