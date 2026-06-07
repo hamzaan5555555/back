@@ -1,13 +1,11 @@
 package com.exia.hcd.moderation.entity;
 
-import com.exia.hcd.cq.dto.ReceiptJsonDto;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
-import java.util.Map;
 import java.util.UUID;
 
 @Entity
@@ -57,6 +55,8 @@ public class Receipt {
     @Column(name = "last_modified_by")
     private String lastModifiedBy;
 
+    // ✅ التعديل: String باش نقراوه كنص ونتفاداو مشاكل Désérialisation
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
-    private ReceiptJsonDto json;}
+    private String json;
+}

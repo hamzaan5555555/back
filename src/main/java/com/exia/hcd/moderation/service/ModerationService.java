@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Slf4j
@@ -31,7 +32,17 @@ public class ModerationService {
         return receiptRepository.existsByUid(UUID.fromString(uid));
     }
 
+    public boolean existsByUidAndOperation(String uid, String operation) {
+        return receiptRepository.existsByUidAndOperation(UUID.fromString(uid), operation);
+    }
+    // Ajoute cette méthode
+    public Optional<Receipt> findByUidAndOperation(String uid, String operation) {
+        return receiptRepository.findByUidAndOperation(
+                UUID.fromString(uid), operation);
+    }
     public long count() {
         return receiptRepository.count();
     }
+
+
 }

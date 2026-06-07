@@ -20,7 +20,10 @@ import java.util.Map;
 @Configuration
 @EnableTransactionManagement
 @EnableJpaRepositories(
-        basePackages = "com.exia.hcd.moderation.repository",
+        basePackages = {
+                "com.exia.hcd.moderation.repository",
+                "com.exia.hcd.cq.repository"
+        },
         entityManagerFactoryRef = "moderationEntityManagerFactory",
         transactionManagerRef = "moderationTransactionManager"
 )
@@ -44,7 +47,8 @@ public class ModerationDbConfig {
 
         return builder
                 .dataSource(dataSource)
-                .packages("com.exia.hcd.moderation.entity")
+                // 👇 ها هو السطر لي تصلح باش يقراهم بجوج 👇
+                .packages("com.exia.hcd.moderation.entity", "com.exia.hcd.cq.entity")
                 .persistenceUnit("moderation")
                 .properties(properties)
                 .build();

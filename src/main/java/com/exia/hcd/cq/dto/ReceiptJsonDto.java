@@ -1,5 +1,6 @@
 package com.exia.hcd.cq.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
 import java.util.List;
 
@@ -8,6 +9,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonIgnoreProperties(ignoreUnknown = true) // ✅ Ignore les champs inconnus
 public class ReceiptJsonDto {
     private String uid;
     private String status;

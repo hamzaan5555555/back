@@ -9,6 +9,7 @@ import com.exia.hcd.higco.entity.Product;
 import com.exia.hcd.higco.service.HigcoService;
 import com.exia.hcd.moderation.entity.Receipt;
 import com.exia.hcd.moderation.service.ModerationService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -25,6 +26,7 @@ public class CqMappingService {
 
     private final HigcoService higcoService;
     private final ModerationService moderationService;
+    private final ObjectMapper objectMapper;
 
     // ==========================================
     // 1. MIGRATION COMPLÈTE
@@ -42,7 +44,7 @@ public class CqMappingService {
 
         for (Image image : images) {
             try {
-                if (moderationService.existsByUid(image.getUid())) {
+                if (moderationService.existsByUidAndOperation(image.getUid(), image.getOperationsUid())) {
                     skipped++;
                     continue;
                 }
@@ -52,7 +54,8 @@ public class CqMappingService {
 
                 receiptsBatch.add(buildReceipt(image, products, barecodes,
                         image.getOperationsUid(),
-                        image.getStatusModeration()));
+                        image.getStatusModeration(),
+                        3));
 
                 if (receiptsBatch.size() == 100) {
                     moderationService.saveAll(receiptsBatch);
@@ -82,19 +85,20 @@ public class CqMappingService {
     public String migrateOne(String uid) {
         log.info("🔄 Migration image: {}", uid);
 
-        if (moderationService.existsByUid(uid)) {
-            throw new MigrationException("Image " + uid + " déjà migrée !");
-        }
-
         Image image = higcoService.getImageByUid(uid)
                 .orElseThrow(() -> new ImageNotFoundException(uid));
+
+        if (moderationService.existsByUidAndOperation(uid, image.getOperationsUid())) {
+            throw new MigrationException("Image " + uid + " déjà migrée !");
+        }
 
         List<Product> products = higcoService.getProductsByImageId(image.getId());
         List<Barecode> barecodes = higcoService.getBarcodesByImageId(image.getId());
 
         moderationService.save(buildReceipt(image, products, barecodes,
                 image.getOperationsUid(),
-                image.getStatusModeration()));
+                image.getStatusModeration(),
+                3));
 
         log.info("✅ Receipt {} migré avec {} produits", uid, products.size());
         return "Image " + uid + " migrée avec succès ✅";
@@ -136,22 +140,44 @@ public class CqMappingService {
         sample.addAll(selectRandom(moyens, nbMoyens));
         sample.addAll(selectRandom(grands, nbGrands));
 
-        List<Receipt> receipts = sample.stream()
-                .filter(img ->
-                        !moderationService.existsByUid(img.getUid())
-                )
-                .map(this::buildReceipt)
-                .toList();
+        List<Receipt> receipts = new ArrayList<>();
         int errors = 0;
+
+        for (Image image : sample) {
+            try {
+                if (!moderationService.existsByUidAndOperation(
+                        image.getUid(), image.getOperationsUid())) {
+                    List<Product> products = higcoService.getProductsByImageId(image.getId());
+                    List<Barecode> barecodes = higcoService.getBarcodesByImageId(image.getId());
+                    receipts.add(buildReceipt(image, products, barecodes,
+                            image.getOperationsUid(),
+                            "RECEIPT",
+                            1));
+                }
+
+                if (!moderationService.existsByUidAndOperation(
+                        image.getUid(), "Controle Qualite")) {
+                    List<Product> products = higcoService.getProductsByImageId(image.getId());
+                    List<Barecode> barecodes = higcoService.getBarcodesByImageId(image.getId());
+                    receipts.add(buildReceipt(image, products, barecodes,
+                            "Controle Qualite",
+                            "HUMAN_PROCESSED",
+                            1));
+                }
+            } catch (Exception e) {
+                errors++;
+                log.error("❌ Erreur {}: {}", image.getUid(), e.getMessage());
+            }
+        }
 
         if (!receipts.isEmpty()) {
             moderationService.saveAll(receipts);
-            log.info("💾 {} receipts QC sauvegardés", receipts.size());
+            log.info("💾 {} receipts (Prod et QC) sauvegardés", receipts.size());
         }
 
-        // Extraction des UIDs pour le retour de l'API
         List<String> uidsList = receipts.stream()
                 .map(r -> r.getUid().toString())
+                .distinct()
                 .toList();
 
         return SampleResultDto.builder()
@@ -174,17 +200,36 @@ public class CqMappingService {
         return (int) moderationService.count();
     }
 
+    // ==========================================
+    // UTILS
+    // ==========================================
     private Receipt buildReceipt(Image image) {
-        return this.buildReceipt(image, image.getProducts(), image.getBarecodes(), "Controle Qualite", "HUMAN_PROCESSED");
+        return this.buildReceipt(
+                image,
+                image.getProducts(),
+                image.getBarecodes(),
+                "Controle Qualite",
+                "HUMAN_PROCESSED",
+                1);
     }
 
     private Receipt buildReceipt(Image image,
                                  List<Product> products,
                                  List<Barecode> barecodes,
                                  String operation,
-                                 String status) {
+                                 String status,
+                                 Integer processStatus) {
 
         ReceiptJsonDto jsonDto = buildJsonDto(image, products, barecodes);
+
+        // ✅ Convertir DTO en String JSON
+        String jsonString;
+        try {
+            jsonString = objectMapper.writeValueAsString(jsonDto);
+        } catch (Exception e) {
+            log.error("❌ Erreur conversion JSON: {}", e.getMessage());
+            jsonString = "{}";
+        }
 
         return Receipt.builder()
                 .uid(UUID.fromString(image.getUid()))
@@ -193,20 +238,19 @@ public class CqMappingService {
                 .filePageCount(parseInteger(image.getPageCount()))
                 .operation(operation)
                 .status(status)
-                .createdAt(image.getCreatedDate())
+                .createdAt(LocalDateTime.now())
                 .updateAt(LocalDateTime.now())
                 .sendBy(image.getSendBy())
                 .isCurrent(true)
                 .version(1)
-                .processStatus(3)
-                .json(jsonDto)
+                .processStatus(processStatus)
+                .json(jsonString) // ✅ String
                 .build();
     }
 
     private ReceiptJsonDto buildJsonDto(Image image,
                                         List<Product> products,
                                         List<Barecode> barecodes) {
-        // Shop
         ShopDto shop = new ShopDto();
         shop.setSign(image.getSign());
         shop.setSubSign(image.getSubSign());
@@ -216,7 +260,6 @@ public class CqMappingService {
         shop.setPhone(image.getPhone());
         shop.setGeoLocation(image.getGeoLocation());
 
-        // Data (ReceiptInfoDto)
         DataDto data = new DataDto();
         data.setBuyDate(image.getBuyDate());
         data.setBuyHour(image.getBuyHour());
@@ -225,7 +268,6 @@ public class CqMappingService {
         data.setTotalMax(image.getTotalMax());
         data.setShop(shop);
 
-        // Items
         List<ItemDto> items = new ArrayList<>();
         for (Product p : products) {
             ProductDto productDto = new ProductDto();
@@ -243,17 +285,14 @@ public class CqMappingService {
             item.setPrice(p.getPrice());
             item.setGtin(p.getGtin());
             item.setProduct(productDto);
-
             items.add(item);
         }
 
-        // Barcodes
         List<BarcodeDto> barcodeList = new ArrayList<>();
         for (Barecode b : barecodes) {
             BarcodeDto barcode = new BarcodeDto();
             barcode.setType(b.getType());
             barcode.setData(b.getData());
-
             barcodeList.add(barcode);
         }
 
