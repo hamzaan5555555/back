@@ -2,6 +2,12 @@ server:
   port: 8886
 
 spring:
+  # ✅ Configuration du Scheduler (Ajouté pour le J+1 automatique)
+  task:
+    scheduling:
+      pool:
+        size: 5
+
   jpa:
     hibernate:
       ddl-auto: none
@@ -14,7 +20,7 @@ spring:
         order_inserts: true
         order_updates: true
 
-# DataSource HIGCO
+# DataSource HIGCO (Source)
 higco:
   datasource:
     jdbc-url: jdbc:postgresql://localhost:5432/higco
@@ -25,7 +31,7 @@ higco:
       maximum-pool-size: 5
       pool-name: HigcoPool
 
-# DataSource PG (hcd_pg)
+# DataSource PG (Destination hcd_pg)
 moderation:
   datasource:
     jdbc-url: jdbc:postgresql://localhost:5432/hcd_pg
@@ -35,6 +41,7 @@ moderation:
     hikari:
       maximum-pool-size: 5
       pool-name: ModerationPool
+
 logging:
   file:
     name: logs/qc-performance-trace.log

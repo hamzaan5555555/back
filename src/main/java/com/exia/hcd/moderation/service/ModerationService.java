@@ -40,6 +40,15 @@ public class ModerationService {
         return receiptRepository.findByUidAndOperation(
                 UUID.fromString(uid), operation);
     }
+    @Transactional("moderationTransactionManager")
+    public void updateProcessStatus(String uid, String operation, Integer processStatus) {
+        receiptRepository.findByUidAndOperation(UUID.fromString(uid), operation)
+                .ifPresent(receipt -> {
+                    receipt.setProcessStatus(processStatus);
+                    receiptRepository.save(receipt);
+                    log.info("✅ processStatus mis à jour pour uid: {}", uid);
+                });
+    }
     public long count() {
         return receiptRepository.count();
     }

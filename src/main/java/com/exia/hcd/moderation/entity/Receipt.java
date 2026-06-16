@@ -59,4 +59,9 @@ public class Receipt {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private String json;
+
+    // زيد هادو لتحت كاع فـ Receipt.java
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private String actions;
 }

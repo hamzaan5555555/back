@@ -13,4 +13,7 @@ public interface QualityControlRepository extends JpaRepository<QualityControl, 
     Optional<QualityControl> findByProductionUid(UUID productionUid);
     List<QualityControl> findAllByOrderByCreatedAtDesc();
     boolean existsByProductionUid(UUID productionUid);
+
+    // ✅ زدناها باش نجبدو روپور واحد في React
+    Optional<QualityControl> findByQcUid(UUID qcUid);
 }

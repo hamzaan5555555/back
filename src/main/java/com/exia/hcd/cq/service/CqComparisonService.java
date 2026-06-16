@@ -4,9 +4,15 @@ import com.exia.hcd.cq.dto.ComparisonResultDto;
 import com.exia.hcd.cq.dto.FieldDiffDto;
 import com.exia.hcd.cq.dto.ReceiptJsonDto;
 import com.exia.hcd.cq.dto.ItemDto;
+import com.exia.hcd.cq.dto.DataDto;
+import com.exia.hcd.cq.dto.ShopDto;
+import com.exia.hcd.cq.dto.ProductDto;
 import com.exia.hcd.cq.entity.QualityControl;
 import com.exia.hcd.cq.repository.QualityControlRepository;
 import com.exia.hcd.cq.exception.ImageNotFoundException;
+import com.exia.hcd.higco.entity.Image;
+import com.exia.hcd.higco.entity.Product;
+import com.exia.hcd.higco.service.HigcoService;
 import com.exia.hcd.moderation.entity.Receipt;
 import com.exia.hcd.moderation.service.ModerationService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -18,7 +24,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 @Slf4j
@@ -27,36 +33,39 @@ import java.util.UUID;
 public class CqComparisonService {
 
     private final ModerationService moderationService;
+    private final HigcoService higcoService; // ✅ كنجيبو منو داتا Prod ديريكت
     private final QualityControlRepository qualityControlRepository;
     private final ObjectMapper objectMapper;
 
-    public ComparisonResultDto compare(String uid, String operationProd) {
+    // ✅ الميثود كتقبل غير uid
+    public ComparisonResultDto compare(String uid) {
         log.info("🔍 Comparaison Production vs QC pour uid: {}", uid);
 
-        // 1. Récupérer le receipt Production (FIXED: on passe 'uid' directement en String)
-        Receipt prod = moderationService.findByUidAndOperation(uid, operationProd)
+        // 1. ✅ Récupérer Production depuis HIGCO
+        Image image = higcoService.getImageByUid(uid)
                 .orElseThrow(() -> new ImageNotFoundException(
-                        "Receipt Production non trouvé pour uid: " + uid));
+                        "Image HIGCO non trouvée pour uid: " + uid));
 
-        // 2. Récupérer le receipt QC (FIXED: on passe 'uid' directement en String)
+        List<Product> products = higcoService.getProductsByImageId(image.getId());
+
+        // 2. ✅ Récupérer QC depuis hcd_pg
         Receipt qc = moderationService.findByUidAndOperation(uid, "Controle Qualite")
                 .orElseThrow(() -> new ImageNotFoundException(
                         "Receipt QC non trouvé pour uid: " + uid));
 
-        // 3. Récupérer les JSON (FIX CLAUDE: Désérialisation manuelle)
-        ReceiptJsonDto prodJson;
-        ReceiptJsonDto qcJson;
+        // 3. ✅ Construire prodJson depuis HIGCO
+        ReceiptJsonDto prodJson = buildJsonFromHigco(image, products);
 
+        // 4. ✅ Désérialiser qcJson depuis hcd_pg
+        ReceiptJsonDto qcJson;
         try {
-            // كـنـشدو داك String دياال لاباز دوني وكـنـحولوه لـ DTO بيدينا
-            prodJson = objectMapper.readValue(prod.getJson(), ReceiptJsonDto.class);
             qcJson = objectMapper.readValue(qc.getJson(), ReceiptJsonDto.class);
         } catch (Exception e) {
-            log.error("❌ Erreur désérialisation JSON: {}", e.getMessage());
-            throw new RuntimeException("Erreur lecture JSON: " + e.getMessage());
+            log.error("❌ Erreur désérialisation JSON QC: {}", e.getMessage());
+            throw new RuntimeException("Erreur lecture JSON QC: " + e.getMessage());
         }
 
-        // 4. Comparer champ par champ
+        // 5. Comparer champ par champ
         List<FieldDiffDto> differences = new ArrayList<>();
 
         // ========== HEADER ==========
@@ -145,32 +154,41 @@ public class CqComparisonService {
                     differences);
         }
 
-        // 5. Calculer le résultat
+        // 6. Calculer résultat
         int diffCount = differences.size();
         String statusMatch = diffCount == 0 ? "OK" : "KO";
         String flag = diffCount == 0 ? "GREEN" : "RED";
 
         log.info("✅ Comparaison terminée — Status: {}, Différences: {}", statusMatch, diffCount);
 
-        // 6. Sauvegarde dans la base de données
+        // 7. Sauvegarder
         try {
+            String diffDetailsJson = objectMapper.writeValueAsString(differences);
+            String prodJsonString = objectMapper.writeValueAsString(prodJson);
+            String qcJsonString = objectMapper.writeValueAsString(qcJson);
+
             QualityControl qcToSave = QualityControl.builder()
                     .productionUid(UUID.fromString(uid))
                     .qcUid(UUID.fromString(uid))
-                    .operation(operationProd)
+                    .operation(image.getOperationsUid()) // ✅ On récupère l'opération depuis l'image HIGCO
                     .statusMatch(statusMatch)
                     .diffCountTotal(diffCount)
-                    .diffDetails(differences)
-                    .productionJson(prodJson)
-                    .qcJson(qcJson)
+                    .diffDetails(diffDetailsJson)
+                    .productionJson(prodJsonString)
+                    .qcJson(qcJsonString)
                     .sampleDate(LocalDate.now())
                     .createdAt(LocalDateTime.now())
                     .build();
 
             qualityControlRepository.save(qcToSave);
-            log.info("💾 Résultat comparaison sauvegardé avec succès dans la table quality_control");
+            log.info("💾 Résultat comparaison sauvegardé");
+
+            // Masquer le ticket QC
+            moderationService.updateProcessStatus(uid, "Controle Qualite", 3);
+            log.info("✅ Ticket QC masqué");
+
         } catch (Exception e) {
-            log.error("❌ Erreur lors de la sauvegarde: {}", e.getMessage());
+            log.error("❌ Erreur sauvegarde: {}", e.getMessage());
         }
 
         return ComparisonResultDto.builder()
@@ -183,14 +201,13 @@ public class CqComparisonService {
                 .build();
     }
 
-    // ========== UTILS ==========
+    // ========== UTILS (Comparaison Intelligente) ==========
     private void compareField(String fieldName,
                               Object prodValue,
                               Object qcValue,
                               List<FieldDiffDto> differences) {
-        if (!Objects.equals(
-                normalize(prodValue),
-                normalize(qcValue))) {
+
+        if (!isEqualIntelligent(prodValue, qcValue)) {
             differences.add(FieldDiffDto.builder()
                     .field(fieldName)
                     .prodValue(prodValue)
@@ -200,8 +217,206 @@ public class CqComparisonService {
         }
     }
 
-    private String normalize(Object value) {
-        if (value == null) return "";
-        return value.toString().trim();
+    private boolean isEqualIntelligent(Object val1, Object val2) {
+        // 1. التعامل مع Null والمسافات الخاوية
+        String s1 = val1 == null ? "" : String.valueOf(val1).trim();
+        String s2 = val2 == null ? "" : String.valueOf(val2).trim();
+
+        if (s1.equals(s2)) {
+            return true;
+        }
+
+        // 2. التعامل الذكي مع الأرقام (مثلا 6.20 مع 6.2، أو 6,2 مع 6.2)
+        try {
+            String n1 = s1.replace(",", ".");
+            String n2 = s2.replace(",", ".");
+            java.math.BigDecimal b1 = new java.math.BigDecimal(n1);
+            java.math.BigDecimal b2 = new java.math.BigDecimal(n2);
+            if (b1.compareTo(b2) == 0) {
+                return true;
+            }
+        } catch (Exception e) {
+            // ماشي أرقام، كندوزو للخطوة الجاية
+        }
+
+        // 3. التعامل مع الوقت (مثلا 11:08:00 مع 11:08)
+        if (s1.startsWith(s2 + ":") || s2.startsWith(s1 + ":")) {
+            return true;
+        }
+
+        // 4. التعامل مع التاريخ والوقت (مثلا 2025-05-09 00:00:00 مع 2025-05-09)
+        if (s1.startsWith(s2 + " ") || s2.startsWith(s1 + " ")) {
+            return true;
+        }
+
+        return false;
+    }
+
+    // ✅ Construire le JSON Production depuis HIGCO
+    private ReceiptJsonDto buildJsonFromHigco(Image image, List<Product> products) {
+        ShopDto shop = new ShopDto();
+        shop.setSign(image.getSign());
+        shop.setSubSign(image.getSubSign());
+        shop.setCity(image.getCity());
+        shop.setPostalCode(image.getPostalCode());
+        shop.setAddress(image.getAddress());
+        shop.setPhone(image.getPhone());
+        shop.setGeoLocation(image.getGeoLocation());
+
+        DataDto data = new DataDto();
+        data.setBuyDate(image.getBuyDate());
+        data.setBuyHour(formatBuyHour(image.getBuyHour()));
+        data.setArticleCount(image.getArticleCount());
+        data.setTotal(image.getTotal());
+        data.setTotalMax(image.getTotalMax());
+        data.setShop(shop);
+
+        List<ItemDto> items = new ArrayList<>();
+        for (Product p : products) {
+            ProductDto productDto = new ProductDto();
+            productDto.setBrand(p.getBrand());
+            productDto.setCategory(p.getCategory());
+            productDto.setBrandUid(p.getBrandUid());
+            productDto.setCategoryUid(p.getCategoryUid());
+
+            ItemDto item = new ItemDto();
+            item.setId(p.getId().toString());
+            item.setRawLabel(p.getRawLabel());
+            item.setShortLabel(p.getShortLabel());
+            item.setQuantity(p.getQuantity());
+            item.setUnitPrice(p.getUnitPrice());
+            item.setPrice(p.getPrice());
+            item.setGtin(p.getGtin());
+            item.setProduct(productDto);
+            items.add(item);
+        }
+
+        ReceiptJsonDto receiptDto = new ReceiptJsonDto();
+        receiptDto.setUid(image.getUid());
+        receiptDto.setStatus(image.getStatusModeration());
+        receiptDto.setProcessReport(image.getProcessReport());
+        receiptDto.setDominantLanguage(image.getDominantLanguage());
+        receiptDto.setImageUrl(image.getImageUrl());
+        receiptDto.setCampaignUid(image.getCampaignUid());
+        receiptDto.setData(data);
+        receiptDto.setItems(items);
+        receiptDto.setBarcodes(new ArrayList<>());
+
+        return receiptDto;
+    }
+
+    // ========== MÉTHODES POUR L'INTERFACE REACT ==========
+
+    public List<QualityControl> getAllReports() {
+        return qualityControlRepository.findAllByOrderByCreatedAtDesc();
+    }
+
+    //CONVERT HEURE
+    private String formatBuyHour(String buyHour) {
+        if (buyHour == null || buyHour.isEmpty()) return null;
+        if (buyHour.length() >= 5) {
+            return buyHour.substring(0, 5);
+        }
+        return buyHour;
+    }
+
+    public Optional<QualityControl> getReportByUid(String uid) {
+        return qualityControlRepository.findByQcUid(UUID.fromString(uid));
+    }
+    public List<QualityControl> getAllReportsFiltered(String date, String status) {
+        return qualityControlRepository.findAllByOrderByCreatedAtDesc()
+                .stream()
+                .filter(r -> {
+                    if (date != null && !date.isEmpty()) {
+                        return r.getSampleDate() != null &&
+                                r.getSampleDate().toString().equals(date);
+                    }
+                    return true;
+                })
+                .filter(r -> {
+                    if (status != null && !status.isEmpty()) {
+                        return status.equals(r.getStatusMatch());
+                    }
+                    return true;
+                })
+                .toList();
+    }
+
+    public byte[] exportToCsv(String date, String status) {
+        List<QualityControl> reports = getAllReportsFiltered(date, status);
+
+        StringBuilder csv = new StringBuilder();
+        csv.append("UID,Operation,Statut,Nb Ecarts,% Champs OK,Date Comparaison\n");
+
+        for (QualityControl r : reports) {
+            double pctOk = calculatePctChampOk(r);
+            csv.append(String.format("%s,%s,%s,%d,%.1f%%,%s\n",
+                    r.getProductionUid(),
+                    r.getOperation(),
+                    r.getStatusMatch(),
+                    r.getDiffCountTotal(),
+                    pctOk,
+                    r.getCreatedAt() != null ? r.getCreatedAt().toString() : ""));
+        }
+
+        try {
+            return csv.toString().getBytes("UTF-8");
+        } catch (Exception e) {
+            return csv.toString().getBytes();
+        }
+    }
+
+    private double calculatePctChampOk(QualityControl r) {
+        int totalFields = 10; // nombre de champs comparés fixes
+        int diffCount = r.getDiffCountTotal();
+        int okCount = Math.max(0, totalFields - diffCount);
+        return Math.round((double) okCount / totalFields * 1000.0) / 10.0;
+    }
+    public String getImageByUid(String uid) {
+        log.info("🖼️ Récupération image pour uid: {}", uid);
+
+        // Récupérer l'image depuis HIGCO
+        Image image = higcoService.getImageByUid(uid)
+                .orElseThrow(() -> new ImageNotFoundException(
+                        "Image non trouvée pour uid: " + uid));
+
+        // Construire le chemin du fichier
+        try {
+            String imageUrl = image.getImageUrl();
+            if (imageUrl != null && !imageUrl.isEmpty()) {
+                log.info("✅ Image URL trouvée: {}", imageUrl);
+                return imageUrl;
+            }
+
+            // Si pas d'URL → retourner placeholder en base64
+            log.warn("⚠️ Pas d'image disponible pour uid: {}", uid);
+            return getPlaceholderBase64();
+
+        } catch (Exception e) {
+            log.error("❌ Erreur récupération image: {}", e.getMessage());
+            return getPlaceholderBase64();
+        }
+    }
+
+    private String getPlaceholderBase64() {
+        // SVG placeholder encodé en base64
+        String svg = """
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+            <rect width="400" height="300" fill="#f3f4f6"/>
+            <text x="200" y="130" text-anchor="middle" 
+                  font-family="system-ui" font-size="40" fill="#d1d5db">🖼️</text>
+            <text x="200" y="170" text-anchor="middle" 
+                  font-family="system-ui" font-size="14" fill="#9ca3af">
+                Image non disponible
+            </text>
+            <text x="200" y="195" text-anchor="middle" 
+                  font-family="system-ui" font-size="12" fill="#d1d5db">
+                Fichier introuvable en local
+            </text>
+        </svg>
+    """;
+        return "data:image/svg+xml;base64," +
+                java.util.Base64.getEncoder()
+                        .encodeToString(svg.getBytes());
     }
 }

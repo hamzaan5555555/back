@@ -17,7 +17,7 @@ public interface ImageRepository extends JpaRepository<Image, Long> {
 
     List<Image> findByStatusModerationIsNotNull();
 
-    @Query("SELECT i FROM Image i WHERE i.createdDate >= :startOfDay AND i.createdDate < :nextDay AND i.statusModeration IS NOT NULL")
+    @Query("SELECT i FROM Image i WHERE i.createdDate >= :startOfDay AND i.createdDate < :nextDay AND i.statusModeration IS NOT NULL AND i.uid IS NOT NULL AND i.uid != ''")
     List<Image> findByCreatedDateRange(@Param("startOfDay") LocalDateTime startOfDay, @Param("nextDay") LocalDateTime nextDay);
 
     // ✅ Petits tickets < 20 lignes
@@ -26,6 +26,7 @@ public interface ImageRepository extends JpaRepository<Image, Long> {
         LEFT JOIN Product p ON p.image = i AND p.isDeleted = false
         WHERE i.createdDate >= :startOfDay AND i.createdDate < :nextDay
         AND i.statusModeration IS NOT NULL
+        AND i.uid IS NOT NULL AND i.uid != ''  
         GROUP BY i
         HAVING COUNT(p) < 20
     """)
@@ -37,6 +38,7 @@ public interface ImageRepository extends JpaRepository<Image, Long> {
         JOIN Product p ON p.image = i AND p.isDeleted = false
         WHERE i.createdDate >= :startOfDay AND i.createdDate < :nextDay
         AND i.statusModeration IS NOT NULL
+        AND i.uid IS NOT NULL AND i.uid != ''  
         GROUP BY i
         HAVING COUNT(p) BETWEEN 20 AND 40
     """)
@@ -48,6 +50,7 @@ public interface ImageRepository extends JpaRepository<Image, Long> {
         JOIN Product p ON p.image = i AND p.isDeleted = false
         WHERE i.createdDate >= :startOfDay AND i.createdDate < :nextDay
         AND i.statusModeration IS NOT NULL
+        AND i.uid IS NOT NULL AND i.uid != ''   
         GROUP BY i
         HAVING COUNT(p) BETWEEN 41 AND 100
     """)

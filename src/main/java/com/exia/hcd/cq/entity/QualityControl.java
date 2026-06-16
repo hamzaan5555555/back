@@ -37,17 +37,20 @@ public class QualityControl {
     @Column(name = "diff_count_total")
     private Integer diffCountTotal;
 
+    // ✅ رديناها String باش تقبل التحويل لي درنا بـ objectMapper
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "diff_details", columnDefinition = "jsonb")
-    private Object diffDetails;        // JSON des différences
+    private String diffDetails;        // JSON des différences
 
+    // ✅ رديناها String
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "production_json", columnDefinition = "jsonb")
-    private Object productionJson;
+    private String productionJson;
 
+    // ✅ رديناها String
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "qc_json", columnDefinition = "jsonb")
-    private Object qcJson;
+    private String qcJson;
 
     @Column(name = "qc_operator")
     private String qcOperator;

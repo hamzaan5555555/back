@@ -145,16 +145,7 @@ public class CqMappingService {
 
         for (Image image : sample) {
             try {
-                if (!moderationService.existsByUidAndOperation(
-                        image.getUid(), image.getOperationsUid())) {
-                    List<Product> products = higcoService.getProductsByImageId(image.getId());
-                    List<Barecode> barecodes = higcoService.getBarcodesByImageId(image.getId());
-                    receipts.add(buildReceipt(image, products, barecodes,
-                            image.getOperationsUid(),
-                            "RECEIPT",
-                            1));
-                }
-
+                // ✅ Migrer SEULEMENT QC (pas la Production, qui est gérée par HIGCO)
                 if (!moderationService.existsByUidAndOperation(
                         image.getUid(), "Controle Qualite")) {
                     List<Product> products = higcoService.getProductsByImageId(image.getId());
@@ -172,7 +163,7 @@ public class CqMappingService {
 
         if (!receipts.isEmpty()) {
             moderationService.saveAll(receipts);
-            log.info("💾 {} receipts (Prod et QC) sauvegardés", receipts.size());
+            log.info("💾 {} receipts (QC uniquement) sauvegardés", receipts.size());
         }
 
         List<String> uidsList = receipts.stream()
@@ -245,6 +236,7 @@ public class CqMappingService {
                 .version(1)
                 .processStatus(processStatus)
                 .json(jsonString) // ✅ String
+                .actions("[]")
                 .build();
     }
 
@@ -262,7 +254,7 @@ public class CqMappingService {
 
         DataDto data = new DataDto();
         data.setBuyDate(image.getBuyDate());
-        data.setBuyHour(image.getBuyHour());
+        data.setBuyHour(formatBuyHour(image.getBuyHour()));
         data.setArticleCount(image.getArticleCount());
         data.setTotal(image.getTotal());
         data.setTotalMax(image.getTotalMax());
@@ -316,6 +308,14 @@ public class CqMappingService {
         List<T> copy = new ArrayList<>(list);
         Collections.shuffle(copy);
         return copy.subList(0, n);
+    }
+    private String formatBuyHour(String buyHour) {
+        if (buyHour == null || buyHour.isEmpty()) return null;
+        // "15:44:49" → "15:44"
+        if (buyHour.length() >= 5) {
+            return buyHour.substring(0, 5);
+        }
+        return buyHour;
     }
 
     private Integer parseInteger(Object val) {
